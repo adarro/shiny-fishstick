@@ -1,0 +1,27 @@
+plugins {
+    id 'java'
+    id 'io.quarkus'
+}
+
+defaultTasks("quarkusDev")
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+    maven { setUrl("https://maven.vaadin.com/vaadin-prereleases") }
+}
+
+dependencies {
+    implementation platform("com.vaadin:vaadin-bom:$vaadinVersion")
+    implementation platform("io.quarkus.platform:quarkus-bom:$quarkusVersion")
+
+    // Vaadin
+    implementation("com.vaadin:vaadin-quarkus-extension:$vaadinVersion")
+    // Uncomment the following if you are using any of the Pro components
+    // implementation("com.vaadin:vaadin")
+    // implementation("com.vaadin:vaadin-jandex")
+}
